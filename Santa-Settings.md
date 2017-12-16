@@ -10,7 +10,18 @@ Creating a new Santa accepts two arguments:
 | db | string | "pibells" | Database to connect to for stats. |
 | user | string | "pibells" | Database user |
 | pass | string | "pibells" | Database password |
-| bindings | object | `{ id:"id", year:"year", month:"month", day:"day", hour:"hour", "minute":minute, type:"type", hits:"hits" }` | Field mapping for MySQL. Can be changed if you want to name the logging fields differently. |
+| bindings | object | { id:"id", year:"year", month:"month", day:"day", hour:"hour", "minute":minute, type:"type", hits:"hits" } | Field mapping for MySQL. Can be changed if you want to name the logging fields differently. |
 | table | string | "pibells_log" | Name of table to use. Table is auto created on app start. |
 | host | string | "localhost" | Host of stats database |
+
+## Santa config
+
+Before running new pibells.Santa, you can run pibells.configure( obj options )
+
+| entry | type | default | explanation |
+|---|---|---|---|
+| nohost | boolean | false | If set to true, the web server will not spawn |
+| nosocket | boolean | false | If set to true, the socket server will not spawn |
+| nogpio | boolean | false | If set to true, GPIOs will not be used on santa |
+| port | integer | 8080 | Sets the port to use for http requests, UDP, and websockets |
 
